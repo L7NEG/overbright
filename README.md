@@ -126,108 +126,76 @@ from mod packs ([docs/modding/add-on-cars.md](docs/modding/add-on-cars.md)), opt
 
 ## Known issues
 
-Each item says what you notice, when, and whether there is a way around it. Every deliberate difference from the
-original, with its switch, is in [docs/playing/native-deviations.md](docs/playing/native-deviations.md).
+What you may notice today, the most noticeable first, and what you can do about it. The number or link at the end of
+each item leads to the details. Differences made on purpose, with their switches, are in
+[native-deviations.md](docs/playing/native-deviations.md). This list is for 0.17.
 
-**Platforms and setup**
+**While you drive**
 
-- **The Windows version is checked under Wine before each release**, not on a Windows PC of the project's own;
-  players run it on theirs. On Windows, Vulkan is used first;
-  Direct3D 12 is tried only when no Vulkan driver opens, and it is untested: under Wine it opens but draws
-  nothing (Wine's shader compiler rejects the shaders). If the game shows no picture on Windows, update the
-  graphics driver so that Vulkan is available.
-- **On some Windows 11 PCs the launcher closes a second after it opens**
-  ([#19](https://github.com/j0braun/overbright/issues/19)). The cause is not known yet. Please run
-  `game.exe --support-file` from Overbright's folder (Win+R, the full path, then the flag) and attach the
-  support file it saves to the issue: it holds the launcher's log, the graphics adapters and Windows' own crash
-  entries for the launcher ([docs/troubleshooting.md](docs/troubleshooting.md)).
-- **One edition of the game's data was tested:** the European PC 1.2 release with English game files.
-  A North American install is recognised by its CARS folder and gets that region's car lists, shared
-  textures, credits and Best Buy code ([docs/playing/region.md](docs/playing/region.md)). Its movies, which are named without a
-  language suffix, play since 0.3.1 ([#107](https://github.com/j0braun/overbright/issues/107)); beyond that, no
-  North American install was tested. Other text languages can be chosen (Settings › Advanced › Game language in the
-  launcher, or `game --language German`): English, French, German, Italian, Spanish, Dutch, Swedish and Danish.
-  **Only Spanish and Italian were tried besides English** (on a ROG Ally Z1E with Bazzite: the menus and text start in the
-  chosen language); the other languages were not tested. `game --check-game` reports another
-  language's text file as "not verified", since Overbright knows no size or checksum for it. Korean, Japanese, Chinese
-  and Thailand are listed as not supported. Overbright carries the European PC 1.2 release's engine numbers; whether another release's executable used different
-  ones is not known.
-- **LOD Fade with multisampling may close the game on AMD's Windows driver**
-  ([#155](https://github.com/j0braun/overbright/issues/155)): with Enhanced graphics, LOD Fade on and more than
-  1 sample per pixel, the game can close while it prepares the graphics. At 1 sample per pixel this is fixed.
-  If it happens, turn LOD Fade or multisampling off.
-- **Controllers** were tested with a virtual Xbox 360 pad only. Rumble (on Windows the PlayStation pads' HID rumble too), PlayStation and Switch pads and the
-  Steam Deck's controls were not tried on real hardware.
+- **Drift Stability Off does nothing in the career's downhill drift events**, and the pause menu always shows your own
+  setting. Turn Stability Control off yourself before the event. ([#554](https://github.com/j0braun/overbright/issues/554))
+- **After a hard crash a traffic car may feel too light.** It does not come out of its crash state the way it does in the
+  original, so it can keep sliding or spinning for too long. There is no way around it.
+- **In the career's first drag race, rivals are totaled more often** than in the original: about 7.5 % of them, where the
+  original has 2.4 %. There is no way around it. ([#420](https://github.com/j0braun/overbright/issues/420))
+- **The music stops for about 5 seconds when you drive into the garage** in free roam. In the original it plays on. It
+  comes back by itself.
+- **A car held against a wall comes off it sooner or later than in the original**, by up to a few seconds. Steer away
+  from the wall or reverse.
+- **The start of a drag race is a little quieter** than in the original. There is no way around it.
+  ([#1084](https://github.com/j0braun/overbright/issues/1084))
+- **The same save gives other random picks than the original would:** other rivals, cars and traffic, with the same odds.
+  There is no way around it.
+- **There is no white flash when a picture is taken for a magazine or DVD cover.** Only the shutter sound plays.
+- **URL events don't say how many races they have when it is only one.** No number means one race. ([#545](https://github.com/j0braun/overbright/issues/545))
 
-**Not in the game**
+**Playing online** (optional, off by default)
 
-- **The original's Online and LAN modes:** the menus are there, as in the original. Online shows the original's
-  offline message; LAN's "Looking for LAN servers" search finds no games. (Split screen has no menu entry in the
-  original PC game either.) Overbright has its own experimental online play instead, off by default: free roam
-  together and races (Sprint, Circuit, URL, Street X, Drag, Drift), hosted by one player or on a server you run ([docs/playing/online.md](docs/playing/online.md)).
+- **When you host a game and pick a race from the pause menu, the others race and you stay in free roam.** Races from a
+  server's lobby start with everybody. ([#616](https://github.com/j0braun/overbright/issues/616))
+- **If you finish an online race more than 30 seconds after the first player, the results don't open.** Quit to Main Menu
+  in the pause menu, then LAN, Create Game, Leave Game. ([#616](https://github.com/j0braun/overbright/issues/616))
+- **After Quit to Main Menu in a race from a server's lobby you are still in that room**, and joining again says that your
+  name is taken. On the LAN tab press Enter and choose Leave Game, or restart the game. ([#616](https://github.com/j0braun/overbright/issues/616))
+- **A game hosted by a player can end for everybody when the host closes it**, or lose its results when another player takes
+  over. If you host, finish the race, then leave with LAN, Create Game, Leave Game before you close the game. Games on a
+  [lobby server](docs/playing/online.md) are not affected. ([#616](https://github.com/j0braun/overbright/issues/616))
+- **After a lost server the game does not go back online by itself.** Quit to the main menu and open Online again.
+  ([#616](https://github.com/j0braun/overbright/issues/616))
+- **Two players with the same profile name do not meet in the shared world:** the server puts them into separate copies of
+  it and does not say so. Use different profile names. ([#616](https://github.com/j0braun/overbright/issues/616))
+- **In the shared world the others drive stock cars on your screen.** Games you host and server lobbies show every car
+  as its player built it. ([#616](https://github.com/j0braun/overbright/issues/616))
+- **Other players' cars leave no skid marks**, and their wheels do not smoke when they lock in a straight line. There is
+  no way around it. ([#616](https://github.com/j0braun/overbright/issues/616))
 
-**Deliberate changes you will notice**
+**Your computer and controllers**
 
-- **The first start opens a 1280×960 window**, not a full screen at the desktop's resolution. Pick the size and
-  full screen in the launcher's Settings or in the game's Display options.
-- **Enter skips every movie and in-game scene.** The original has its own skip rule for each; there is no switch
-  back to those rules.
+- **An antivirus program may block `game.exe` or remove files.** Overbright's programs are not signed. Unpack into a
+  folder that the antivirus program leaves alone, or update through the launcher
+  ([how](docs/troubleshooting.md#an-antivirus-program-stops-the-game-or-removes-its-files)).
+- **No picture on Windows without a working Vulkan driver.** Direct3D 12 is tried then, but nobody has seen it draw the
+  game. Update the graphics driver.
+- **A Switch Pro pad on USB may act as if buttons were held down** on Windows without Steam Input. This was last reported
+  with 0.7.1. Start Overbright through Steam with Steam Input on.
+- **There are no reports yet** on force feedback with a real wheel, the Steam Deck's own controls, PlayStation pads over
+  Bluetooth, and VR headsets other than a Quest 3. If you use one, please report how it goes.
+  ([#419](https://github.com/j0braun/overbright/issues/419))
+- **French, Dutch, Swedish and Danish game text was never tried.** Choose English if something looks wrong.
+- **The project has no Windows PC of its own.** Each release is checked under Wine, and players run it on Windows. If
+  something fails, attach a [support file](docs/troubleshooting.md) to your report.
+  ([#691](https://github.com/j0braun/overbright/issues/691))
 
-**Differences from the original that are still open**
+**Optional graphics and tools**
 
-- **Random choices:** rivals' line-ups and cars, traffic and outrun encounters follow the original's rules, and
-  most random draws happen at the original's places in its order, but not all of them (some front-end, audio
-  and traffic-walk draws). So the same save does not give the same picks the original would give;
-  the odds are the same.
-- **Physics after a wall hit:** from the same start, your car stays within a few centimetres of the original's
-  path through braking, cornering, handbrake turns and launches. Held against a wall it turns off the wall the
-  same way as in the original, but can leave it a few seconds sooner or later.
-- **AI near traffic and after a shove:** free-roam encounter racers hit traffic cars about six times as
-  often as in the original, so more traffic cars stop for good with queues behind them. A drag rival that is
-  shoved goes back to its lane more slowly than in the original and can be totaled by it. Quick Race circuit
-  traffic dodges and queues more. What is matched and what is open:
-  [docs/original/coverage/](docs/original/coverage/README.md).
+- **Cars in ray-traced reflections have one flat colour**, without their textures. Use the screen-space reflections.
+- **The F3 overlay shows "n/a"** in its system rows on Windows, and in the graphics card rows for Intel cards. Use the card
+  maker's own tool.
+- **Studio cannot share a mod through a public list.** Export it and pass the file on.
+  ([#98](https://github.com/j0braun/overbright/issues/98))
 
-**Performance**
-
-- **The F3 performance overlay's system rows** (CPU and GPU load, clocks, temperatures, memory) show "n/a" on
-  Windows. On Linux the GPU rows read AMD GPUs; Intel GPUs show "n/a" and NVIDIA readings are untested.
-- **Ray-traced reflections** need a Vulkan GPU with ray queries and about 350–425 MB more video memory at 4K
-  than before the ray-tracing rework. In them, cars keep a flat colour, and the wet road's finest ripples are
-  a little softer (each frame traces a quarter of the pixels and the rest come from a history). On wet roads
-  and cars the rays decide the reflection; railings, foliage and the race-start crowd, which the traced scene
-  leaves out, come from the screen where they are visible there.
-- Integrated GPUs run the original look well; the heavier upgrades want a dedicated GPU (each option shows
-  its cost on the settings page).
-
-**Studio (preview, open work in #98 and #419)**
-
-- **Not there yet:** sharing a mod through a shared mod index (#98). Export is on the Mod page
-  ([Studio](docs/modding/studio.md#the-mod-page)).
-- **Looks** is in Studio's window (Ctrl+6) and on the command line (`overbright-studio-cli`,
-  [docs/modding/studio-looks.md](docs/modding/studio-looks.md)). Its before / after view is one picture with a divider you drag (or move with the arrow keys or the pad).
-- **Automation** is in Studio's window (Ctrl+U) and on the command line: external tools, forms, templates and check rules a mod declares as files, and any history step as a command line you can copy and run
-  ([docs/modding/studio-automation.md](docs/modding/studio-automation.md)). Extensions and the per-field merge with its Conflicts page are in the window too.
-- **Live** is a Studio page for people who run their own lobby or world server: see who is online, kick, mute and ban with a reason, undo a mistake, and read a tamper-evident audit log, through the server's local socket, SSH or an operator key. Opt-in; Overbright operates no server ([operator guide](docs/running-a-lobby-server.md#admin-access)).
-- **Add-on cars and parts, car builds and the career board** are in Studio's window. An added car or part is a
-  record in a mod pack ([cars](docs/modding/add-on-cars.md), [parts](docs/modding/add-on-parts.md)); a car build
-  can be saved, shared and carried in a pack ([docs/modding/car-builds.md](docs/modding/car-builds.md)); the career
-  board edits events and checks that each one can be reached ([docs/modding/career.md](docs/modding/career.md)).
-- **Importers** bring in a car, a sound pack or a script from the community's formats, from the Import dialog
-  ([docs/modding/community-formats.md](docs/modding/community-formats.md)).
-- Tested on Linux, and on Windows under Wine.
-
-**Map editor** (in preview)
-
-- A custom race can only use the roads of its base track's area (one of the game's races in the region), not
-  the whole city; the editor's validation names the checkpoints and legs that leave it.
-- Moved or deleted scenery takes its collision and floors with it; an added solid gets the collision the original
-  gives the same solid; knock-over props behave normally.
-- Studio's window is read by screen readers (Orca, NVDA) and has UI size, high contrast and reduced motion in Settings; the map editor is part of that window (World and Races). Copy and paste in text fields use the system's clipboard tools (`wl-copy`, `xclip`, `xsel`, `clip`) and work inside the window without them.
-- Tested on Linux, and on Windows under Wine.
-
-A difference from the original that is not listed here or in docs/playing/native-deviations.md is a bug: please
-report it.
+A difference from the original that is in none of these lists is a bug: please
+[report it](https://github.com/j0braun/overbright/issues).
 
 ## Texture mods
 
